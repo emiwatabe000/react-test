@@ -11,14 +11,9 @@ export function TodoList({todos}: Props){
       {todos.length === 0 && <p>No todos yet.</p>}
       {todos.length > 0 && (
         <ul>
-          {todos.map((todo) =>(
-            <li key={todo.id}
-                style={{
-                  textDecoration: todo.isCompleted ? "line-through" : "none"
-                }}
-            >
-              {todo.title}
-            </li>
+          {todos.map((todo) =>
+          !todo.isCompleted && (
+            <li key={todo.id}>{todo.title}</li>
           ))}
         </ul>      
       )}
