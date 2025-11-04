@@ -1,23 +1,39 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import logo from './logo.svg';
 import './App.css';
 
+type User = {
+  id: number;
+  name: string;
+  email: string;
+}
 function App() {
+  const [users, setUsers] = useState<User[]>([]);
+
+  useEffect(()=>{
+    fetch("https://jsonplaceholder.typicode.com/users ")
+    .then((res) => res.json())
+    .then((data: User[]) => {
+      console.log("ユーザーデータ : ", data);
+      setUsers(data);
+    })
+    .catch(() => console.error("エラー！"))
+  }, []);
+
   return (
     <div className="App">
       <header className="App-header">
+        <>
         <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.tsx</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
+        <h3>ユーザー</h3>
+        {users.map((user) => (
+          <div key={user.id}>
+            <p>名前: {user.name}</p>
+            <p>Email: {user.email}</p>
+            <hr />
+          </div>
+        ))}
+        </>
       </header>
     </div>
   );
