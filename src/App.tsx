@@ -1,26 +1,24 @@
-import React from 'react';
-import logo from './logo.svg';
-import './App.css';
+import React, { useState } from 'react';
+import { Modal } from './Modal';
 
 function App() {
+  const [isModalOpen, setIsModalOpen] = useState(false);
+
+  const openModal = () => setIsModalOpen(true);
+  const closeModal = () => setIsModalOpen(false);
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.tsx</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div style={{ textAlign: "center", marginTop: "50px"}}>
+      <h1>Modal表示</h1>
+      <button onClick={openModal}>モーダルを開く</button>
+      {isModalOpen && (
+        <Modal closeModal={closeModal}>
+          <h2>モーダルウィンドウ</h2>
+          <p>テスト</p>
+        </Modal>
+      )}
     </div>
-  );
+  )
 }
 
 export default App;
