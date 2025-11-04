@@ -6,13 +6,19 @@ import './App.css';
 function App() {
   const [count, setCount] = useState(0);
 
-  function handleClick(){
-    setCount(count + 1);
-  }
-
   useEffect(()=>{
     console.log('実行！');
   }, []);
+  
+   useEffect(()=>{
+    console.log('変更！', count);
+
+    return () => {
+      console.log('アンマウント 前回値', count);
+    }
+   }, [count]);
+
+   const handleClick = () => setCount(prev => prev + 1);
 
   return (
     <div className="App">
