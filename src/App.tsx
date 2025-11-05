@@ -1,26 +1,18 @@
 import React from 'react';
-import logo from './logo.svg';
-import './App.css';
+import UserContext, {User} from './UserContext';
+import Child from './Child';
 
-function App() {
+export default function App() {
+  const user: User = {
+    name: "tanaka",
+    age: 30,
+  };
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.tsx</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <UserContext.Provider value={user}>
+      <main style={{backgroundColor:"#dbffff",padding:"10px"}}>
+        <Child></Child>
+      </main>
+    </UserContext.Provider>
   );
 }
-
-export default App;
