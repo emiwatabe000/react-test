@@ -1,26 +1,21 @@
-import React from 'react';
-import logo from './logo.svg';
-import './App.css';
-
+import React, { useCallback, useState } from "react";
+import { Child } from "./components/Child";
 function App() {
+  console.log("render App");
+  const [count, setCount] = useState(0);
+
+  const handleClick =　useCallback(() => {
+    console.log("click");
+  }, []);
+  
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.tsx</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <>
+      <p>Counter: {count}</p>
+      <button onClick={() => setCount((prev) => prev + 1)}>
+        Increment count
+      </button>
+      <Child handleClick={handleClick} />
+    </>
   );
 }
-
 export default App;
